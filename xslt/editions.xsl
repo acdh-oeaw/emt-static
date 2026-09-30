@@ -68,10 +68,15 @@
 
                         <div class="regest">
                             <div class="regest-terms fs-5 mb-3">
-                                <xsl:for-each select=".//tei:ab[@type='abstract-terms']/tei:term">
-                                    <span class="badge rounded-pill me-2">
-                                        <xsl:value-of select="./text()"/>
-                                    </span>
+                                <xsl:for-each select=".//tei:ab[@type='abstract-terms']">
+                                    <xsl:if test="position() > 1">
+                                        <span class="terms-separator" aria-hidden="true"></span>
+                                    </xsl:if>
+                                    <xsl:for-each select="tei:term">
+                                        <span class="badge rounded-pill me-2">
+                                            <xsl:value-of select="./text()"/>
+                                        </span>
+                                    </xsl:for-each>
                                 </xsl:for-each>
                             </div>
                             <div class="regest-text">
