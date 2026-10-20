@@ -3,7 +3,49 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tei="http://www.tei-c.org/ns/1.0"
     version="2.0" exclude-result-prefixes="xsl tei xs">
 
-    <xsl:template match="tei:listBibl">
+    <xsl:import href="./tabulator_dl_buttons.xsl"/>
+
+    <xsl:template match="tei:listBibl[@type='correspondence']">
+        <div class="text-center p-1" id="table-counter"></div>
+        <table class="table" id="myTable">
+            <thead>
+                <tr>
+                    <th scope="col" tabulator-headerFilter="input">Archiv</th>
+                    <th scope="col" tabulator-headerFilter="input">Bestand</th>
+                    <th scope="col" tabulator-headerFilter="input">Signatur</th>
+                    <th scope="col" tabulator-headerFilter="input">Korrespondent:in</th>
+                    <th scope="col" tabulator-headerFilter="input">Umfang (Stücke)</th>
+                    <th scope="col" tabulator-headerFilter="input">Zeitraum</th>
+                    <th scope="col" tabulator-formatter="html" tabulator-headerSort="false" tabulator-download="false">Link</th>
+                    <th scope="col" tabulator-visible="false">Link-URL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <xsl:apply-templates select="tei:bibl" mode="correspondence"/>
+            </tbody>
+        </table>
+        <xsl:call-template name="tabulator_dl_buttons"/>
+    </xsl:template>
+
+    <xsl:template match="tei:bibl" mode="correspondence">
+        <tr>
+            <td><xsl:value-of select="tei:msIdentifier/tei:repository"/></td>
+            <td><xsl:value-of select="tei:msIdentifier/tei:collection"/></td>
+            <td><xsl:value-of select="tei:msIdentifier/tei:idno"/></td>
+            <td><xsl:value-of select="tei:persName[@type='correspondent']"/></td>
+            <td><xsl:value-of select="tei:extent"/></td>
+            <td><xsl:value-of select="tei:date"/></td>
+            <td>
+                <xsl:for-each select="tei:ref">
+                    <a href="{@target}"><xsl:value-of select="."/></a>
+                    <xsl:if test="position() != last()"><br/></xsl:if>
+                </xsl:for-each>
+            </td>
+            <td><xsl:value-of select="tei:ref/@target" separator=" "/></td>
+        </tr>
+    </xsl:template>
+
+    <xsl:template match="tei:listBibl[@type='publications']">
     <ul class="list-unstyled bibliography lh-lg">
         <xsl:apply-templates select="tei:biblStruct">
             <xsl:sort select="(tei:analytic/tei:author[1]/tei:surname | tei:monogr/tei:editor[1]/tei:surname)[1]" lang="de"/>

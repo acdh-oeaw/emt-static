@@ -51,6 +51,7 @@ toc_counter_label,"{{count}} von {{total}} Briefen","{{count}} of {{total}} lett
 listperson_counter_label,"{{count}} von {{total}} Personen","{{count}} of {{total}} persons"
 listplace_counter_label,"{{count}} von {{total}} Orten","{{count}} of {{total}} places"
 listorg_counter_label,"{{count}} von {{total}} Institutionen","{{count}} of {{total}} institutions"
+correspondence_counter_label,"{{count}} von {{total}} Beständen","{{count}} of {{total}} holdings"
 attachments_counter_label,"{{count}} von {{total}} Beilagen","{{count}} of {{total}} attachments"
 default_counter_label,"{{count}} von {{total}} Ergebnissen","{{count}} of {{total}} results"
 download-table,"Tabelle herunterladen","Download table"

@@ -11,6 +11,7 @@
     <xsl:import href="./partials/html_footer.xsl"/>
     <xsl:import href="./partials/shared.xsl"/>
     <xsl:import href="./partials/listbibl.xsl"/>
+    <xsl:import href="./partials/tabulator_js.xsl"/>
 
 
     <xsl:template match="/">
@@ -100,6 +101,11 @@
                     </div>
                 </main>
                 <xsl:call-template name="html_footer"/>
+                <xsl:if test=".//tei:listBibl[@type='correspondence']">
+                    <xsl:call-template name="tabulator_js">
+                        <xsl:with-param name="counterTranslationKey" select="'correspondence_counter_label'"/>
+                    </xsl:call-template>
+                </xsl:if>
                 <!--<script>
                     var selected = document.querySelectorAll("[data-mylang='en']")
                     var cur_lang = localStorage.i18nextLng;

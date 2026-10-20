@@ -45,7 +45,7 @@
             table.on("rowClick", function(e, row){
                 var data = row.getData();
                 var url = data["itemid"]
-                window.open(url);
+                if (url) window.open(url);
             });
             let total
             table.on("dataLoaded", function (data) {
