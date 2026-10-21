@@ -10,10 +10,10 @@
         <table class="table" id="myTable">
             <thead>
                 <tr>
-                    <th scope="col" tabulator-headerFilter="input">Archiv</th>
-                    <th scope="col" tabulator-headerFilter="input">Bestand</th>
-                    <th scope="col" tabulator-headerFilter="input">Signatur</th>
-                    <th scope="col" tabulator-headerFilter="input">Korrespondent:in</th>
+                    <th scope="col" tabulator-headerFilter="input" tabulator-formatter="textarea" tabulator-minWidth="200">Archiv</th>
+                    <th scope="col" tabulator-headerFilter="input" tabulator-formatter="textarea">Bestand</th>
+                    <th scope="col" tabulator-headerFilter="input" tabulator-formatter="textarea">Signatur</th>
+                    <th scope="col" tabulator-headerFilter="input" tabulator-formatter="textarea" tabulator-minWidth="200">Korrespondent:in</th>
                     <th scope="col" tabulator-headerFilter="input">Umfang (Stücke)</th>
                     <th scope="col" tabulator-headerFilter="input">Zeitraum</th>
                     <th scope="col" tabulator-formatter="html" tabulator-headerSort="false" tabulator-download="false">Link</th>
